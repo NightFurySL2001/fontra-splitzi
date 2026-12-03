@@ -1,0 +1,6 @@
+{
+  "name": "SplitZi",
+  "description": "Fontra panel plugin for breaking CJK characters into component glyphs and quick searching",
+  "init": "src/fontra_splitzi/plugin/init.js",
+  "function": "init"
+}

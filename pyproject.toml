@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+
+[project]
+name = "fontra-splitzi"
+description = "Fontra panel plugin for breaking CJK characters into component glyphs and quick searching"
+readme = "README.md"
+keywords = ["font", "fonts", "cjk"]
+license = {text = "MIT"}
+dependencies = ["fontra"]
+version = "0.1.0"
+requires-python = ">=3.11"
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Environment :: Web Environment",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: JavaScript",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics",
+]
+
+
+# Serves src/fontra_splitzi/plugin/ at /splitzi/ on the Fontra server. Add the
+# plug-in in Application settings › Plugins as "/splitzi/" (with the trailing
+# slash: Fontra reads an address with exactly one "/" as a GitHub repository).
+[project.entry-points."fontra.webcontent"]
+splitzi = "fontra_splitzi.plugin"
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fontra_splitzi"]
